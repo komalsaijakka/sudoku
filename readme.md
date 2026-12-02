@@ -1,1 +1,1 @@
-sudoku generator
+sudoku generator "hola"
