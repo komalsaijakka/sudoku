@@ -8,8 +8,7 @@ vector<vector<int>> grid;
 bool issafe(int num, int r, int c) {
 
     for (int i = 0; i < N; i++) {
-        if (grid[r][i] == num || grid[i][c] == num)
-            return false;
+        if (grid[r][i] == num || grid[i][c] == num) return false;
     }
 
     // Find subgrid starting position
@@ -19,8 +18,7 @@ bool issafe(int num, int r, int c) {
     // Check subgrid
     for (int i = sr; i < sr + R; i++) {
         for (int j = sc; j < sc + C; j++) {
-            if (grid[i][j] == num)
-                return false;
+            if (grid[i][j] == num) return false;
         }
     }
 
@@ -38,8 +36,7 @@ bool generate(int pos = 0) {
     vector<int> nums(N);
     iota(nums.begin(), nums.end(), 1);
 
-    shuffle(nums.begin(), nums.end(),
-            mt19937(random_device{}()));
+    shuffle(nums.begin(), nums.end(),mt19937(random_device{}()));
 
     for (int num : nums) {
 
